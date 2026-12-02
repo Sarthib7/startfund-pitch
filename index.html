@@ -161,6 +161,12 @@
   .targets{margin-top:clamp(14px,2.4vh,30px);font-size:clamp(11px,.92vw,18px);color:var(--muted);max-width:60ch;line-height:1.5}
   .targets b{color:var(--ink)}
 
+.sources{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.8vh,24px) clamp(20px,3.4vw,64px);margin-top:clamp(12px,2vh,24px)}
+  .sources>div{border-top:1px solid var(--line);padding-top:clamp(7px,1vh,12px)}
+  .sources b{display:block;font-family:var(--serif);font-size:clamp(15px,1.25vw,24px);font-weight:400;line-height:1.1}
+  .sources p{margin:4px 0 2px;font-size:clamp(10px,.74vw,14px);line-height:1.35;color:var(--muted)}
+  .sources a{font-size:clamp(9px,.62vw,12px);color:var(--brass);text-decoration:none;word-break:break-all;border-bottom:1px solid rgba(169,130,63,.35)}
+
   /* responsible */
   .rules{margin-top:clamp(14px,2.8vh,34px);max-width:62ch}
   .rules div{display:grid;grid-template-columns:clamp(16px,1.3vw,26px) 1fr;gap:clamp(8px,1vw,18px);padding:clamp(8px,1.5vh,17px) 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -242,14 +248,14 @@
           <div><b>AWS, Vercel, GitHub</b><span>credits, not cash</span></div>
         </div>
         <div class="stats rise">
-          <div><b>€95.5B</b><small>Horizon Europe budget, 2021 to 2027</small></div>
-          <div><b>27,000</b><small>founders started in Europe in 2025</small></div>
-          <div><b>6 months</b><small>typical wait after a missed call</small></div>
+          <div><b>€95.5B</b><small>Horizon Europe, 2021 to 2027</small></div>
+          <div><b>€2T</b><small>EU public procurement, every year</small></div>
+          <div><b>€1.4B</b><small>EIC 2026 work programme</small></div>
         </div>
       </div>
     </div>
-    <div class="foot"><span>Eligibility text is written for lawyers. Deadlines move. Nobody checks all ten.</span><span>02</span></div>
-    <aside class="notes"><b>0:15 · 35s.</b> Name the portals, not the categories. One founder, ten tabs, six-month cycles. The €95.5B is real. Access is not.</aside>
+    <div class="foot"><span>Sources: European Commission. Links on slide 11.</span><span>02</span></div>
+    <aside class="notes"><b>0:15 · 35s.</b> Name the portals. One founder, ten tabs, six-month cycles. The money is real: 95.5 billion in Horizon, 2 trillion a year in EU tenders, 1.4 billion in the EIC this year. Access is the problem.</aside>
   </section>
 
   <!-- 3 · PRODUCT -->
@@ -283,7 +289,7 @@
     <div class="top rise"><span><b>Startfund</b> / Pitch</span><span>Live demo</span></div>
     <div class="main">
       <p class="kicker rise">Live demo</p>
-      <h1 class="rise">A Berlin AI company, looking for money this quarter.</h1>
+      <h1 class="rise">A Berlin AI company looking for money this quarter.</h1>
       <div class="demo-list rise">
         <div><b>Only open calls</b></div>
         <div><b>Why each one fits</b></div>
@@ -299,18 +305,17 @@
     <div class="top rise"><span><b>Startfund</b> / Pitch</span><span>Measurable model advantage</span></div>
     <div class="main">
       <p class="kicker rise">Measurable model advantage</p>
-      <h1 class="rise">Open models on Token Factory. Up to 20x cheaper per scan.</h1>
+      <h1 class="rise">Open models on Token Factory. About 20x cheaper per scan.</h1>
       <table class="rise">
         <thead><tr><th></th><th>A chat-only baseline</th><th class="col-ours">Token Factory</th></tr></thead>
         <tbody>
           <tr><td>Cost per 1,000 scans</td><td class="bad">~$47.50</td><td class="good col-ours">~$2.35</td></tr>
           <tr><td>Hosting</td><td class="bad">US default</td><td class="good col-ours">EU, eu-north1</td></tr>
-          <tr><td>Model choice</td><td class="bad">One vendor</td><td class="good col-ours">Llama, Qwen, more</td></tr>
           <tr><td>Accuracy comes from</td><td class="bad">Model memory</td><td class="good col-ours">Index and citations</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="foot"><span>List prices, December 2026. 15k input and 1k output tokens per scan. Llama 3.3 70B at $0.13/$0.40 per M tokens.</span><span>05</span></div>
+    <div class="foot"><span>List prices, Dec 2026. 15k input and 1k output per scan. Llama 3.3 70B: $0.13/$0.40 per M tokens.</span><span>05</span></div>
     <aside class="notes"><b>2:45 · 35s.</b> Open models on Token Factory cut the cost per scan by about 20x and keep the data in the EU. The model reads and writes. The index decides what is true.</aside>
   </section>
 
@@ -329,18 +334,12 @@
         <div class="arrow">→</div>
         <div class="box"><b>Token Factory</b><small>Llama 3.3 70B decides fit</small></div>
         <div class="arrow">→</div>
-        <div class="box"><b>API / MCP</b><small>Agent-ready</small></div>
+        <div class="box"><b>API</b><small>MCP next</small></div>
       </div>
-      <div class="facts rise">
-        <div><b>78</b><span>tests</span></div>
-        <div><b>Stripe</b><span>billing</span></div>
-        <div><b>Invite</b><span>beta</span></div>
-        <div><b>SQLite / Turso</b><span>storage</span></div>
-      </div>
-      <p class="lead rise" style="margin-top:clamp(10px,1.6vh,20px);font-size:clamp(10px,.82vw,16px);max-width:76ch">Decision model: Llama 3.3 70B. Embeddings: Qwen3-Embedding-8B. Long PDFs: Gemini. eve agent orchestrates, with a template fallback.</p>
+      <p class="lead rise" style="margin-top:clamp(14px,2.4vh,30px);font-size:clamp(10px,.82vw,16px);max-width:76ch">Decision model: Llama 3.3 70B. Embeddings: Qwen3-Embedding-8B. Long PDFs: Gemini. eve agent orchestrates, with a template fallback.</p>
     </div>
-    <div class="foot"><span>One codebase. Next.js, TypeScript, 78 tests, no external data in the demo.</span><span>06</span></div>
-    <aside class="notes"><b>3:20 · 30s.</b> Ten parsers, one schema, an open embedding index. Token Factory runs the decision model and the embeddings. The agent always has a fallback.</aside>
+    <div class="foot"><span>One codebase. 78 tests. MCP next.</span><span>06</span></div>
+    <aside class="notes"><b>3:20 · 30s.</b> Ten parsers, one schema, an open embedding index. Token Factory runs the decision model and the embeddings. MCP is the next step, not live yet.</aside>
   </section>
 
   <!-- 7 · BUSINESS -->
@@ -356,12 +355,11 @@
       </div>
       <div class="market rise">
         <div><b>27,000</b><span>founders start in Europe each year</span></div>
-        <div><b>134,000</b><span>startups are already building</span></div>
       </div>
       <p class="targets rise" style="margin-top:clamp(6px,1.1vh,14px)">Now: find funding. Next: apply with an agent. Then: the fund view.</p>
     </div>
-    <div class="foot"><span>Users add their own programs. Every addition makes the map better. Discovery is the wedge; applications are the business.</span><span>07</span></div>
-    <aside class="notes"><b>3:50 · 30s.</b> Founders pay €9. Funds and accelerators pay for the map. Users add their own programs, so the catalog compounds. Next: applications and market intelligence.</aside>
+    <div class="foot"><span>Sources: Atomico, 2025. Discovery is the wedge; applications are the business.</span><span>07</span></div>
+    <aside class="notes"><b>3:50 · 30s.</b> Founders pay 9 euros. Funds and accelerators pay for the map. Users add their own programs, so the catalog compounds. Next: applications and market intelligence.</aside>
   </section>
 
   <!-- 8 · TRACTION -->
@@ -370,16 +368,15 @@
     <div class="main">
       <p class="kicker rise">Traction</p>
       <h1 class="rise">Working, tested, and in six teams' hands.</h1>
-      <div class="bigmetrics rise">
+      <div class="bigmetrics rise" style="grid-template-columns:repeat(3,1fr)">
         <div><b>22</b><small>waitlist signups</small></div>
         <div><b>6</b><small>teams in private beta</small></div>
         <div><b>245</b><small>records indexed</small></div>
-        <div><b>10</b><small>public sources</small></div>
       </div>
-      <p class="targets rise">90-day targets: <b>100 paying teams</b>, <b>1,000 records</b>, and coverage of US federal funding.</p>
+      <p class="targets rise">90-day targets: <b>100 paying founders</b>, <b>1,000 records</b>, US federal coverage.</p>
     </div>
-    <div class="foot"><span>Numbers from the private beta, December 2026.</span><span>08</span></div>
-    <aside class="notes"><b>4:20 · 15s.</b> 22 on the waitlist, 6 teams using it, 245 records from 10 sources. Say the targets, then move.</aside>
+    <div class="foot"><span>Private beta, 2 December 2026.</span><span>08</span></div>
+    <aside class="notes"><b>4:20 · 15s.</b> 22 on the waitlist, 6 teams using it, 245 records. Say the targets, then move.</aside>
   </section>
 
   <!-- 9 · RESPONSIBLE DESIGN -->
@@ -395,7 +392,7 @@
         <div><i>04</i><span>Nothing is sent without the founder.</span></div>
       </div>
     </div>
-    <div class="foot"><span>Credits are labeled credits, not cash. Email is excluded from model prompts. Raw snapshots expire after 14 days.</span><span>09</span></div>
+    <div class="foot"><span>Credits are not cash. Email is excluded from prompts. Snapshots expire in 14 days.</span><span>09</span></div>
     <aside class="notes"><b>4:35 · 12s.</b> Source, not promise. Fit is not eligibility. Contributed records are reviewed. Nothing sends without the founder.</aside>
   </section>
 
@@ -428,6 +425,24 @@
     <aside class="notes"><b>4:47 · 13s.</b> Ask for the Start Fund. One engineer, US coverage, security review. 1,000 founders and 50 funds in 12 months. Close on the line.</aside>
   </section>
 
+  <!-- 11 · SOURCES -->
+  <section class="slide">
+    <div class="top rise"><span><b>Startfund</b> / Sources</span><span>References</span></div>
+    <div class="main">
+      <p class="kicker rise">Sources</p>
+      <div class="sources rise">
+        <div><b>€95.5B</b><p>Horizon Europe, 2021 to 2027. European Commission.</p><a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_20_2345" target="_blank" rel="noopener">ec.europa.eu/commission/presscorner</a></div>
+        <div><b>€2T</b><p>EU public procurement, every year. European Commission.</p><a href="https://single-market-economy.ec.europa.eu/single-market/public-procurement/digital-procurement/public-procurement-data-space-ppds_en" target="_blank" rel="noopener">single-market-economy.ec.europa.eu</a></div>
+        <div><b>€1.4B</b><p>EIC 2026 work programme. European Commission.</p><a href="https://ec.europa.eu/newsroom/eismea/newsletter-archives/68786" target="_blank" rel="noopener">ec.europa.eu/newsroom/eismea</a></div>
+        <div><b>27,000</b><p>Founders started in Europe in 2025. Atomico.</p><a href="https://stateofeuropeantech.com/" target="_blank" rel="noopener">stateofeuropeantech.com</a></div>
+        <div><b>Token Factory</b><p>List prices, December 2026. Nebius.</p><a href="https://docs.tokenfactory.nebius.com/" target="_blank" rel="noopener">docs.tokenfactory.nebius.com</a></div>
+        <div><b>Catalog</b><p>245 records, 167 open, 10 sources. Startfund, 2 December 2026.</p><a href="https://startfund.ironvale.llc/" target="_blank" rel="noopener">startfund.ironvale.llc</a></div>
+      </div>
+    </div>
+    <div class="foot"><span>Accessed 2 December 2026.</span><span>11</span></div>
+    <aside class="notes">Appendix. Do not present. Leave this slide for judges who review the deck after the pitch.</aside>
+  </section>
+
   <div class="n"><span id="cur">1</span> / <span id="tot">10</span></div>
   <div class="hint">← → · f fullscreen · n notes</div>
 </div>
@@ -453,6 +468,7 @@
     if(e.key==='Home'){e.preventDefault();show(0)}
     if(e.key==='End'){e.preventDefault();show(slides.length-1)}
   });
+  document.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>e.stopPropagation()));
   document.getElementById('deck').addEventListener('click',e=>{
     if(e.target.closest('.notes'))return;
     e.clientX>innerWidth*.3?next():prev();
