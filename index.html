@@ -184,8 +184,14 @@
   .close{margin-top:clamp(14px,2.4vh,32px);font-family:var(--serif);font-size:clamp(17px,1.7vw,33px);font-style:italic;color:var(--deep)}
 
 .descriptor{font-size:clamp(12px,1.05vw,18px);color:var(--muted);margin:clamp(12px,2vh,22px) 0 0;letter-spacing:.01em}
-  .mix{margin-top:clamp(8px,1.4vh,16px);font-size:clamp(10px,.82vw,15px);color:var(--muted);letter-spacing:.01em}
-  .mix b{color:var(--ink);font-weight:600}
+  .mapband{margin-top:clamp(10px,1.8vh,22px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(8px,1.2vh,14px) 0}
+  .mapband-label{display:block;font-size:clamp(8px,.62vw,12px);letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .mapband-row{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.2vw,20px);margin-top:clamp(4px,.8vh,8px)}
+  .mapband-row div{border-left:1px solid var(--line);padding-left:clamp(8px,1vw,18px)}
+  .mapband-row div:first-child{border-left:none;padding-left:0}
+  .mapband-row b{display:block;font-family:var(--serif);font-size:clamp(22px,2.8vw,52px);font-weight:400;line-height:1}
+  .mapband-row span{display:block;margin-top:3px;font-size:clamp(9px,.68vw,12px);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
   .thanks{margin-top:clamp(18px,3.2vh,44px)}
   .big-url{display:inline-block;font-family:var(--serif);font-size:clamp(26px,3.8vw,72px);line-height:1.05;color:var(--brass);text-decoration:none;border-bottom:2px solid var(--brass-soft);word-break:break-all}
   .thanks p{margin:clamp(8px,1.4vh,16px) 0 0;font-size:clamp(14px,1.15vw,22px);color:var(--ink);letter-spacing:.02em}
@@ -406,11 +412,10 @@
         <div><b>6</b><small>teams in private beta</small></div>
         <div><b>245</b><small>records indexed</small></div>
       </div>
-      <p class="mix rise"><b>153</b> grants · <b>57</b> tenders · <b>9</b> VC programs · <b>8</b> perks · <b>7</b> accelerators</p>
       <p class="targets rise">90-day targets: <b>100 paying founders</b>, <b>1,000 records</b>, US federal coverage.</p>
     </div>
     <div class="foot"><span>Source: Startfund catalog, 2 December 2026.</span><span>08</span></div>
-    <aside class="notes"><b>4:09 · 13s.</b> 22 on the waitlist, 6 teams testing, 245 records. The mix: 153 grants, 57 tenders, 9 VC programs. Then the targets.</aside>
+    <aside class="notes"><b>4:09 · 13s.</b> 22 on the waitlist, 6 teams testing, 245 records. Then the targets.</aside>
   </section>
 
   <!-- 9 · RESPONSIBLE DESIGN -->
@@ -436,6 +441,16 @@
     <div class="main">
       <p class="kicker rise">Next</p>
       <h1 class="rise">100 founders in 90 days.</h1>
+      <div class="mapband rise">
+        <span class="mapband-label">The map today</span>
+        <div class="mapband-row">
+          <div><b>153</b><span>grants</span></div>
+          <div><b>57</b><span>tenders</span></div>
+          <div><b>9</b><span>VC programs</span></div>
+          <div><b>8</b><span>perks</span></div>
+          <div><b>7</b><span>accelerators</span></div>
+        </div>
+      </div>
       <div class="askbox">
         <div class="rise">
           <div class="big">The beta is invite-only. We are opening 100 seats to technical founders, then adding US federal coverage.</div>
@@ -457,7 +472,7 @@
       <p class="close rise">The money exists. Help founders find it.</p>
     </div>
     <div class="foot"><span>Sarthi Borkar · sarthiborkar7@gmail.com · startfund.ironvale.llc</span><span>10</span></div>
-    <aside class="notes"><b>4:32 · 13s.</b> 100 founders in 90 days. No round. Ask for intros to open-source maintainers and one accelerator pilot. Close on the line.</aside>
+    <aside class="notes"><b>4:32 · 13s.</b> The map today: 153 grants, 57 tenders, 9 VC programs. Then 100 founders in 90 days. No round. Ask for intros and one accelerator pilot.</aside>
   </section>
 
   <!-- 11 · THANKS -->
