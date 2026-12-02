@@ -506,6 +506,7 @@
   });
   const fromHash=parseInt(location.hash.replace('#',''),10);
   show(Number.isFinite(fromHash)&&fromHash>0?fromHash-1:0);
+  addEventListener('hashchange',()=>{const n=parseInt(location.hash.replace('#',''),10);if(Number.isFinite(n)&&n>0)show(n-1)});
 </script>
 </body>
 </html>
