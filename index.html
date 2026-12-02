@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Startfund · Accel AI Innovate Berlin</title>
+<style>
+  :root{
+    --paper:#F7F4EC;
+    --paper-2:#FCFAF3;
+    --ink:#101914;
+    --deep:#071D17;
+    --muted:#54625A;
+    --faint:#8A968D;
+    --line:#DAD5C4;
+    --brass:#A9823F;
+    --brass-soft:#C4A15D;
+    --sage:#5F7A68;
+    --serif:"Baskerville","Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);overflow:hidden}
+  body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  .deck{position:fixed;inset:0}
+  .slide{
+    position:absolute;inset:0;display:none;flex-direction:column;
+    padding:clamp(22px,4.2vh,56px) clamp(26px,5vw,96px) clamp(20px,3.6vh,48px);
+    background:var(--paper);
+  }
+  .slide.on{display:flex}
+  .slide.on .rise{animation:rise .55s cubic-bezier(.16,1,.3,1) both}
+  .slide.on .rise:nth-child(1){animation-delay:0s}
+  .slide.on .rise:nth-child(2){animation-delay:.06s}
+  .slide.on .rise:nth-child(3){animation-delay:.12s}
+  .slide.on .rise:nth-child(4){animation-delay:.18s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.slide.on .rise{animation:none}}
+
+  .top{
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    border-top:1px solid var(--line);padding-top:clamp(7px,.9vh,12px);
+    font-family:var(--sans);font-size:clamp(10px,.7vw,14px);font-weight:600;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--faint);
+  }
+  .top b{font-weight:600;color:var(--ink)}
+  .main{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:clamp(10px,2.2vh,30px) 0}
+  .kicker{
+    font-size:clamp(11px,.78vw,15px);font-weight:700;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--brass);margin:0 0 clamp(10px,1.8vh,22px);
+  }
+  h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(32px,4.75vw,92px);line-height:.98;letter-spacing:-.024em;
+    margin:0;max-width:19ch;color:var(--ink);
+  }
+  h1 em{font-style:italic;color:var(--brass)}
+  .lead{
+    font-size:clamp(13px,1.16vw,23px);line-height:1.52;color:var(--muted);
+    max-width:50ch;margin:clamp(14px,2.6vh,32px) 0 0;font-weight:400;
+  }
+  .foot{
+    display:flex;justify-content:space-between;gap:18px;align-items:baseline;
+    border-top:1px solid var(--line);padding-top:clamp(7px,.9vh,12px);
+    font-size:clamp(10px,.7vw,14px);letter-spacing:.13em;text-transform:uppercase;color:var(--faint);
+  }
+  .foot b{color:var(--ink);font-weight:600}
+
+  /* cover */
+  .cover .main{justify-content:flex-end;padding-bottom:clamp(18px,4vh,54px)}
+  .brandline{display:flex;align-items:center;gap:14px;margin-bottom:auto}
+  .brandline svg{width:clamp(30px,2.6vw,50px);height:auto;display:block}
+  .brandline span{font-family:var(--serif);font-size:clamp(18px,1.55vw,30px);letter-spacing:-.01em}
+  .cover h1{max-width:16.5ch;font-size:clamp(38px,5.9vw,116px)}
+  .cover .lead{max-width:54ch}
+  .meta{display:flex;gap:clamp(18px,3vw,56px);margin-top:clamp(18px,3.4vh,42px);flex-wrap:wrap}
+  .meta div{display:flex;flex-direction:column;gap:4px}
+  .meta b{font-family:var(--serif);font-size:clamp(22px,2vw,38px);font-weight:400;line-height:1;color:var(--ink)}
+  .meta small{font-size:clamp(10px,.68vw,13px);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+  /* problem */
+  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,80px);align-items:start;margin-top:clamp(16px,3vh,38px)}
+  .ledger{border-top:1px solid var(--line)}
+  .ledger div{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:clamp(7px,1.25vh,15px) 0;border-bottom:1px solid var(--line)}
+  .ledger b{font-family:var(--serif);font-size:clamp(14px,1.28vw,25px);font-weight:400;letter-spacing:-.01em}
+  .ledger span{font-size:clamp(9px,.72vw,14px);color:var(--faint);letter-spacing:.06em;text-transform:uppercase;text-align:right}
+  .stats{display:flex;flex-direction:column;gap:clamp(10px,2vh,26px)}
+  .stats div{border-left:2px solid var(--brass-soft);padding-left:clamp(10px,1.2vw,22px)}
+  .stats b{display:block;font-family:var(--serif);font-size:clamp(24px,3vw,58px);font-weight:400;line-height:1;letter-spacing:-.02em}
+  .stats small{display:block;margin-top:5px;font-size:clamp(11px,.78vw,15px);line-height:1.35;color:var(--muted)}
+
+  /* product */
+  .steps{display:flex;flex-direction:column;gap:0;margin-top:clamp(12px,2.4vh,30px);max-width:30ch}
+  .step{display:grid;grid-template-columns:clamp(28px,2.4vw,46px) 1fr;gap:clamp(8px,1.1vw,18px);padding:clamp(8px,1.4vh,17px) 0;border-top:1px solid var(--line)}
+  .step:last-child{border-bottom:1px solid var(--line)}
+  .step i{font-family:var(--mono);font-style:normal;font-size:clamp(9px,.72vw,14px);color:var(--brass);padding-top:.35em}
+  .step b{display:block;font-family:var(--serif);font-size:clamp(15px,1.35vw,26px);font-weight:400;line-height:1.1}
+  .step span{display:block;margin-top:3px;font-size:clamp(11px,.82vw,16px);color:var(--muted);line-height:1.35}
+  .matchcard{
+    border:1px solid var(--line);background:var(--paper-2);
+    padding:clamp(14px,2.2vh,30px) clamp(14px,1.6vw,30px);max-width:34ch;
+  }
+  .matchcard .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .matchcard .tag{font-size:clamp(8px,.6vw,11px);letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .matchcard .fit{font-family:var(--serif);font-size:clamp(26px,2.6vw,50px);line-height:1;color:var(--brass)}
+  .matchcard h3{font-family:var(--serif);font-weight:400;font-size:clamp(16px,1.5vw,29px);line-height:1.15;margin:clamp(8px,1.4vh,16px) 0 4px;letter-spacing:-.01em}
+  .matchcard p{margin:0;font-size:clamp(11px,.86vw,16px);color:var(--muted);line-height:1.45}
+  .matchcard .src{margin-top:clamp(10px,1.6vh,18px);padding-top:clamp(8px,1.2vh,14px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:clamp(9px,.68vw,13px);color:var(--sage)}
+  .matchcard .cta{margin-top:clamp(8px,1.2vh,14px);font-size:clamp(10px,.8vw,15px);font-weight:600;color:var(--ink)}
+
+  /* demo */
+  .demo-list{display:flex;gap:clamp(16px,3vw,54px);margin-top:clamp(18px,3.4vh,44px);flex-wrap:wrap}
+  .demo-list div{border-top:2px solid var(--brass-soft);padding-top:10px;min-width:clamp(120px,15vw,260px)}
+  .demo-list b{display:block;font-family:var(--serif);font-size:clamp(16px,1.4vw,27px);font-weight:400}
+  .urlline{font-family:var(--mono);font-size:clamp(11px,.92vw,18px);letter-spacing:.02em;color:var(--ink)}
+  .urlline span{color:var(--faint)}
+
+  /* table */
+  table{width:100%;border-collapse:collapse;margin-top:clamp(14px,2.6vh,32px)}
+  th,td{text-align:left;padding:clamp(7px,1.35vh,16px) clamp(6px,.9vw,18px);border-bottom:1px solid var(--line);vertical-align:baseline}
+  th{font-size:clamp(10px,.7vw,13px);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:600}
+  th:first-child,td:first-child{padding-left:0}
+  td{font-size:clamp(13px,1vw,19px);color:var(--muted)}
+  td:first-child{color:var(--ink)}
+  td.good{color:var(--ink);font-weight:600}
+  td.bad{color:var(--faint)}
+  .col-ours{background:rgba(196,161,93,.09)}
+  th.col-ours{color:var(--brass)}
+
+  /* pipeline */
+  .pipe{display:flex;align-items:stretch;gap:0;margin-top:clamp(16px,3vh,38px)}
+  .pipe .box{flex:1;border:1px solid var(--line);background:var(--paper-2);padding:clamp(10px,1.6vh,20px) clamp(8px,1vw,18px);min-height:clamp(72px,12vh,140px);display:flex;flex-direction:column;justify-content:space-between}
+  .pipe .box b{font-family:var(--serif);font-size:clamp(12px,1.1vw,21px);font-weight:400;line-height:1.15}
+  .pipe .box small{font-size:clamp(10px,.68vw,13px);line-height:1.35;color:var(--muted);margin-top:8px}
+  .pipe .arrow{display:flex;align-items:center;justify-content:center;width:clamp(14px,2vw,38px);color:var(--brass);font-size:clamp(10px,.9vw,18px)}
+  .facts{display:flex;gap:clamp(14px,2.6vw,44px);margin-top:clamp(12px,2vh,24px);flex-wrap:wrap}
+  .facts div{display:flex;align-items:baseline;gap:8px}
+  .facts b{font-family:var(--serif);font-size:clamp(13px,1.15vw,22px);font-weight:400}
+  .facts span{font-size:clamp(10px,.7vw,13px);color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+
+  /* pricing */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,24px);margin-top:clamp(14px,2.6vh,32px)}
+  .plan{border:1px solid var(--line);background:var(--paper-2);padding:clamp(12px,2vh,26px) clamp(10px,1.3vw,24px);display:flex;flex-direction:column;min-height:clamp(110px,19vh,220px)}
+  .plan.hot{border-color:var(--brass-soft);background:#FBF6E8}
+  .plan .name{font-size:clamp(10px,.68vw,13px);letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .plan .price{font-family:var(--serif);font-size:clamp(22px,2.3vw,44px);line-height:1.05;margin:clamp(6px,1vh,12px) 0}
+  .plan .price small{font-family:var(--sans);font-size:clamp(8px,.62vw,12px);color:var(--faint);letter-spacing:0}
+  .plan p{margin:auto 0 0;font-size:clamp(11px,.8vw,15px);line-height:1.4;color:var(--muted)}
+  .market{display:flex;gap:clamp(16px,3vw,56px);margin-top:clamp(12px,2vh,26px);flex-wrap:wrap}
+  .market div{display:flex;align-items:baseline;gap:8px}
+  .market b{font-family:var(--serif);font-size:clamp(16px,1.55vw,30px);font-weight:400}
+  .market span{font-size:clamp(10px,.74vw,14px);color:var(--faint)}
+
+  /* traction */
+  .bigmetrics{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,24px);margin-top:clamp(16px,3vh,38px)}
+  .bigmetrics div{border-top:2px solid var(--brass-soft);padding-top:clamp(8px,1.2vh,14px)}
+  .bigmetrics b{display:block;font-family:var(--serif);font-size:clamp(30px,3.9vw,76px);font-weight:400;line-height:.95;letter-spacing:-.02em}
+  .bigmetrics small{display:block;margin-top:6px;font-size:clamp(10px,.7vw,14px);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);line-height:1.3}
+  .targets{margin-top:clamp(14px,2.4vh,30px);font-size:clamp(11px,.92vw,18px);color:var(--muted);max-width:60ch;line-height:1.5}
+  .targets b{color:var(--ink)}
+
+  /* responsible */
+  .rules{margin-top:clamp(14px,2.8vh,34px);max-width:62ch}
+  .rules div{display:grid;grid-template-columns:clamp(16px,1.3vw,26px) 1fr;gap:clamp(8px,1vw,18px);padding:clamp(8px,1.5vh,17px) 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .rules i{font-family:var(--mono);font-style:normal;font-size:clamp(9px,.7vw,13px);color:var(--brass)}
+  .rules span{font-size:clamp(12px,1.02vw,20px);color:var(--ink);line-height:1.4}
+
+  /* ask */
+  .askbox{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,3vw,56px);margin-top:clamp(14px,2.6vh,30px)}
+  .askbox .big{font-family:var(--serif);font-size:clamp(20px,2.1vw,40px);line-height:1.12;letter-spacing:-.015em}
+  .askbox .big span{color:var(--brass)}
+  .askbox ul{list-style:none;margin:clamp(10px,1.6vh,18px) 0 0;padding:0}
+  .askbox li{padding:clamp(5px,.9vh,10px) 0;border-top:1px solid var(--line);font-size:clamp(11px,.86vw,16px);color:var(--muted)}
+  .milestones{display:flex;gap:clamp(14px,2.6vw,44px);margin-top:clamp(12px,2vh,26px);flex-wrap:wrap}
+  .milestones div{display:flex;align-items:baseline;gap:7px}
+  .milestones b{font-family:var(--serif);font-size:clamp(15px,1.4vw,27px);font-weight:400}
+  .milestones span{font-size:clamp(10px,.68vw,13px);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .close{margin-top:clamp(14px,2.4vh,32px);font-family:var(--serif);font-size:clamp(17px,1.7vw,33px);font-style:italic;color:var(--deep)}
+
+  .n{position:fixed;right:clamp(14px,2vw,34px);bottom:clamp(10px,1.6vh,20px);font-family:var(--mono);font-size:11px;color:var(--faint);opacity:.55;z-index:20;letter-spacing:.12em}
+  .hint{position:fixed;left:clamp(14px,2vw,34px);bottom:clamp(10px,1.6vh,20px);font-family:var(--mono);font-size:11px;color:var(--faint);opacity:0;transition:opacity .3s;z-index:20}
+  .deck:hover .hint{opacity:.55}
+  .notes{display:none;position:fixed;left:clamp(14px,2vw,34px);right:clamp(14px,2vw,34px);bottom:44px;background:#0B1B14;color:#EFE9D8;padding:16px 20px;border-radius:4px;font-size:14px;line-height:1.5;z-index:30;max-height:34vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+  .notes.show{display:block}
+  .notes b{color:#D7B66F;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+
+  @media (max-width:900px){
+    h1{max-width:24ch}
+    .split,.askbox{grid-template-columns:1fr}
+    .plans{grid-template-columns:1fr}
+    .bigmetrics{grid-template-columns:repeat(2,1fr)}
+    .pipe{flex-wrap:wrap}
+    .pipe .arrow{display:none}
+    .pipe .box{flex:1 1 40%}
+  }
+  @media print{
+    html,body{overflow:visible;height:auto}
+    .deck{position:static}
+    .slide{display:flex;position:relative;height:100vh;page-break-after:always;break-inside:avoid}
+    .slide .rise{animation:none}
+    .n,.hint,.notes{display:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- 1 · COVER -->
+  <section class="slide cover">
+    <div class="top rise"><span><b>Startfund</b> / Funding radar</span><span>Accel AI Innovate · Berlin</span></div>
+    <div class="main">
+      <div class="brandline rise">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 33) scale(1.2) translate(-32 -32)"><path fill="#0B2B22" fill-rule="evenodd" d="M14 52V30C23 22 35 15 50 10V52H14Z M22 52V40C31 32 41 27 49 24V30C40 33 31 39 28 45V52Z"/><path fill="#C4A15D" d="M41 14C45 12 48 10 50 10V21L47 22L43 23Z"/></g></svg>
+        <span>Startfund</span>
+      </div>
+      <h1 class="rise">The money is already there. Founders cannot find it.</h1>
+      <p class="lead rise">Startfund turns public funding sources into one ranked, sourced index. Founders find what fits. Funds see where capital is moving.</p>
+      <div class="meta rise">
+        <div><b>22</b><small>on the waitlist</small></div>
+        <div><b>6</b><small>teams in private beta</small></div>
+        <div><b>245</b><small>records indexed</small></div>
+      </div>
+    </div>
+    <div class="foot"><span>startfund.ironvale.llc</span><span>Sarthi Borkar · Berlin · 2 Dec 2026</span></div>
+    <aside class="notes"><b>0:00 · 15s.</b> Open cold. "Europe has more money for startups than founders can find. Startfund fixes the search." Do not introduce yourself until the ask slide.</aside>
+  </section>
+
+  <!-- 2 · PROBLEM -->
+  <section class="slide">
+    <div class="top rise"><span><b>Startfund</b> / Pitch</span><span>Problem</span></div>
+    <div class="main">
+      <p class="kicker rise">Problem</p>
+      <h1 class="rise">A funding search is ten portals and a spreadsheet.</h1>
+      <div class="split">
+        <div class="ledger rise">
+          <div><b>Horizon Europe</b><span>40-page calls</span></div>
+          <div><b>Förderdatenbank</b><span>federal and state</span></div>
+          <div><b>Innovate UK</b><span>UK-only competitions</span></div>
+          <div><b>NLnet</b><span>open-source grants</span></div>
+          <div><b>AWS, Vercel, GitHub</b><span>credits, not cash</span></div>
+        </div>
+        <div class="stats rise">
+          <div><b>€95.5B</b><small>Horizon Europe budget, 2021 to 2027</small></div>
+          <div><b>27,000</b><small>founders started in Europe in 2025</small></div>
+          <div><b>6 months</b><small>typical wait after a missed call</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Eligibility text is written for lawyers. Deadlines move. Nobody checks all ten.</span><span>02</span></div>
+    <aside class="notes"><b>0:15 · 40s.</b> Name the portals, not the categories. One founder, ten tabs, six-month cycles. The €95.5B is real. Access is not.</aside>
+  </section>
+
+  <!-- 3 · PRODUCT -->
+  <section class="slide">
+    <div class="top rise"><span><b>Startfund</b> / Pitch</span><span>Product</span></div>
+    <div class="main">
+      <p class="kicker rise">Product</p>
+      <h1 class="rise">One profile in. A ranked, sourced shortlist out.</h1>
+      <div class="split">
+        <div class="steps rise">
+          <div class="step"><i>01</i><div><b>Scan</b><span>10 public sources. 245 records. 167 open.</span></div></div>
+          <div class="step"><i>02</i><div><b>Rank</b><span>Sector, stage, region, prerequisites, deadline.</span></div></div>
+          <div class="step"><i>03</i><div><b>Draft</b><span>The first email, ready to edit.</span></div></div>
+        </div>
+        <div class="matchcard rise" aria-label="Illustrative match card">
+          <div class="row"><span class="tag">Top match</span><span class="fit">88</span></div>
+          <h3>NLnet · Open-source infrastructure</h3>
+          <p>Grant · deadline 3 Jan · EU · pre-seed</p>
+          <p style="margin-top:6px">Why it fits: open-source, EU-based, small team.</p>
+          <div class="src"><span>Source: nlnet.nl</span><span>Verified</span></div>
+          <div class="cta">Draft outreach →</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Illustrative match from the live catalog. Fit is not an eligibility decision.</span><span>03</span></div>
+    <aside class="notes"><b>0:55 · 25s.</b> Three steps. Scan, rank, draft. One profile. Do not explain the stack yet.</aside>
+  </section>
+
+  <!-- 4 · DEMO -->
+  <section class="slide">
+    <div class="top rise"><span><b>Startfund</b> / Pitch</span><span>Live demo</span></div>
+    <div class="main">
+      <p class="kicker rise">Live demo</p>
+      <h1 class="rise">A Berlin AI company, looking for money this quarter.</h1>
+      <div class="demo-list rise">
+        <div><b>Only open calls</b></div>
+        <div><b>Why each one fits</b></div>
+        <div><b>A draft in one click</b></div>
+      </div>
+    </div>
+    <div class="foot"><span class="urlline">startfund.ironvale.llc <span>· demo account ready</span></span><span>04</span></div>
+    <aside class="notes"><b>1:20 · 90s.</b> Switch tabs. Sign in, open the saved scan, point at the source link and deadline, open the draft. Keep talking. If the app fails, jump to the backup screenshots in the private run sheet and keep the same words.</aside>
+  </section>
+
+  <!-- 5 · MEASURABLE ADVANTAGE -->
+  <section class="slide">
+    <div class="top rise"><span><b>Startfund</b> / Pitch</span><span>Measurable model advantage</span></div>
+    <div class="main">
+      <p class="kicker rise">Measurable model advantage</p>
+      <h1 class="rise">Open models on Token Factory. Up to 20x cheaper per scan.</h1>
+      <table class="rise">
+        <thead><tr><th></th><th>A chat-only baseline</th><th class="col-ours">Token Factory</th></tr></thead>
+        <tbody>
+          <tr><td>Cost per 1,000 scans</td><td class="bad">~$47.50</td><td class="good col-ours">~$2.35</td></tr>
+          <tr><td>Hosting</td><td class="bad">US default</td><td class="good col-ours">EU, eu-north1</td></tr>
+          <tr><td>Model choice</td><td class="bad">One vendor</td><td class="good col-ours">Llama, Qwen, more</td></tr>
+          <tr><td>Accuracy comes from</td><td class="bad">Model memory</td><td class="good col-ours">Index and citations</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot"><span>List prices, December 2026. 15k input and 1k output tokens per scan. Llama 3.3 70B at $0.13/$0.40 per M tokens.</span><span>05</span></div>
+    <aside class="notes"><b>2:50 · 35s.</b> Open models on Token Factory cut the cost per scan by about 20x and keep the data in the EU. The model reads and writes. The index decides what is true.</aside>
+  </section>
+
+  <!-- 6 · TECHNICAL EXECUTION -->
+  <section class="slide">
+    <div class="top rise"><span><b>Startfund</b> / Pitch</span><span>Technical execution</span></div>
+    <div class="main">
+      <p class="kicker rise">Technical execution · Token Factory</p>
+      <h1 class="rise">Ten parsers. One index. Open models on top.</h1>
+      <div class="pipe rise">
+        <div class="box"><b>10 sources</b><small>Conditional GETs, 20-minute cache</small></div>
+        <div class="arrow">→</div>
+        <div class="box"><b>Normalize</b><small>One schema, provenance kept</small></div>
+        <div class="arrow">→</div>
+        <div class="box"><b>Index</b><small>Qwen3 embeddings, eu-north1</small></div>
+        <div class="arrow">→</div>
+        <div class="box"><b>Token Factory</b><small>Llama 3.3 70B decides fit</small></div>
+        <div class="arrow">→</div>
+        <div class="box"><b>API / MCP</b><small>Agent-ready</small></div>
+      </div>
+      <div class="facts rise">
+        <div><b>78</b><span>tests</span></div>
+        <div><b>Stripe</b><span>billing</span></div>
+        <div><b>Invite</b><span>beta</span></div>
+        <div><b>SQLite / Turso</b><span>storage</span></div>
+      </div>
+      <p class="lead rise" style="margin-top:clamp(10px,1.6vh,20px);font-size:clamp(10px,.82vw,16px);max-width:76ch">Decision model: Llama 3.3 70B. Embeddings: Qwen3-Embedding-8B. Long PDFs: Gemini. eve agent orchestrates, with a template fallback.</p>
+    </div>
+    <div class="foot"><span>One codebase. Next.js, TypeScript, 78 tests, no external data in the demo.</span><span>06</span></div>
+    <aside class="notes"><b>3:25 · 30s.</b> Ten parsers, one schema, an open embedding index. Token Factory runs the decision model and the embeddings. The agent always has a fallback.</aside>
+  </section>
+
+  <!-- 7 · BUSINESS -->
+  <section class="slide">
+    <div class="top rise"><span><b>Startfund</b> / Pitch</span><span>Business model</span></div>
+    <div class="main">
+      <p class="kicker rise">Business model</p>
+      <h1 class="rise">Founders pay €9. Funds pay for the map.</h1>
+      <div class="plans rise">
+        <div class="plan"><span class="name">Free</span><div class="price">€0</div><p>5 scans and 3 drafts a day. Catalog is open.</p></div>
+        <div class="plan hot"><span class="name">Pro</span><div class="price">€9<small> / month</small></div><p>50 scans, 30 drafts, API key, saved shortlists.</p></div>
+        <div class="plan"><span class="name">Fund seat · next</span><div class="price">€490<small> / month</small></div><p>Portfolio view, market signals, contributed programs.</p></div>
+      </div>
+      <div class="market rise">
+        <div><b>27,000</b><span>founders start in Europe each year</span></div>
+        <div><b>134,000</b><span>startups are already building</span></div>
+      </div>
+      <p class="targets rise" style="margin-top:clamp(6px,1.1vh,14px)">Now: find funding. Next: apply with an agent. Then: the fund view.</p>
+    </div>
+    <div class="foot"><span>Users add their own programs. Every addition makes the map better. Discovery is the wedge; applications are the business.</span><span>07</span></div>
+    <aside class="notes"><b>3:55 · 30s.</b> Founders pay €9. Funds and accelerators pay for the map. Users add their own programs, so the catalog compounds. Next: applications and market intelligence.</aside>
+  </section>
+
+  <!-- 8 · TRACTION -->
+  <section class="slide">
+    <div class="top rise"><span><b>Startfund</b> / Pitch</span><span>Traction</span></div>
+    <div class="main">
+      <p class="kicker rise">Traction</p>
+      <h1 class="rise">Working, tested, and in six teams' hands.</h1>
+      <div class="bigmetrics rise">
+        <div><b>22</b><small>waitlist signups</small></div>
+        <div><b>6</b><small>teams in private beta</small></div>
+        <div><b>245</b><small>records indexed</small></div>
+        <div><b>10</b><small>public sources</small></div>
+      </div>
+      <p class="targets rise">90-day targets: <b>100 paying teams</b>, <b>1,000 records</b>, and coverage of US federal funding.</p>
+    </div>
+    <div class="foot"><span>Numbers from the private beta, December 2026.</span><span>08</span></div>
+    <aside class="notes"><b>4:25 · 15s.</b> 22 on the waitlist, 6 teams using it, 245 records from 10 sources. Say the targets, then move.</aside>
+  </section>
+
+  <!-- 9 · RESPONSIBLE DESIGN -->
+  <section class="slide">
+    <div class="top rise"><span><b>Startfund</b> / Pitch</span><span>Responsible design</span></div>
+    <div class="main">
+      <p class="kicker rise">Responsible design</p>
+      <h1 class="rise">We show the source, not a promise.</h1>
+      <div class="rules rise">
+        <div><i>01</i><span>Every record links to the primary source.</span></div>
+        <div><i>02</i><span>Fit is not eligibility. Every match says so.</span></div>
+        <div><i>03</i><span>Contributed listings are reviewed before they go live.</span></div>
+        <div><i>04</i><span>Nothing is sent without the founder.</span></div>
+      </div>
+    </div>
+    <div class="foot"><span>Credits are labeled credits, not cash. Email is excluded from model prompts. Raw snapshots expire after 14 days.</span><span>09</span></div>
+    <aside class="notes"><b>4:40 · 12s.</b> Source, not promise. Fit is not eligibility. Contributed records are reviewed. Nothing sends without the founder.</aside>
+  </section>
+
+  <!-- 10 · ASK -->
+  <section class="slide">
+    <div class="top rise"><span><b>Startfund</b> / Pitch</span><span>The ask</span></div>
+    <div class="main">
+      <p class="kicker rise">The ask</p>
+      <h1 class="rise">Fund 12 months. Get 1,000 founders and 50 funds.</h1>
+      <div class="askbox">
+        <div class="rise">
+          <div class="big">A Start Fund check to turn a working beta into the default funding map for Europe.</div>
+          <div class="milestones">
+            <div><b>1,000</b><span>paying founders</span></div>
+            <div><b>50</b><span>fund seats</span></div>
+            <div><b>3,000</b><span>records</span></div>
+          </div>
+        </div>
+        <div class="rise">
+          <ul>
+            <li>One engineer</li>
+            <li>US source coverage</li>
+            <li>A security review</li>
+          </ul>
+        </div>
+      </div>
+      <p class="close rise">The money exists. Help both sides see it.</p>
+    </div>
+    <div class="foot"><span>Sarthi Borkar · sarthiborkar7@gmail.com · startfund.ironvale.llc</span><span>10</span></div>
+    <aside class="notes"><b>4:52 · 20s.</b> Ask for the Start Fund. One engineer, US coverage, security review. 1,000 founders and 50 funds in 12 months. Close on the line.</aside>
+  </section>
+
+  <div class="n"><span id="cur">1</span> / <span id="tot">10</span></div>
+  <div class="hint">← → · f fullscreen · n notes</div>
+</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let i=0, notes=false;
+  document.getElementById('tot').textContent=slides.length;
+  function show(n){
+    i=Math.max(0,Math.min(n,slides.length-1));
+    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    document.getElementById('cur').textContent=i+1;
+    document.querySelectorAll('.notes').forEach(x=>x.classList.remove('show'));
+    if(notes){const a=slides[i].querySelector('.notes'); if(a) a.classList.add('show');}
+    history.replaceState(null,'','#'+(i+1));
+  }
+  function next(){show(i+1)} function prev(){show(i-1)}
+  addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
+    if(e.key==='n'||e.key==='N'){notes=!notes;show(i)}
+    if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+    if(e.key==='Home'){e.preventDefault();show(0)}
+    if(e.key==='End'){e.preventDefault();show(slides.length-1)}
+  });
+  document.getElementById('deck').addEventListener('click',e=>{
+    if(e.target.closest('.notes'))return;
+    e.clientX>innerWidth*.3?next():prev();
+  });
+  const fromHash=parseInt(location.hash.replace('#',''),10);
+  show(Number.isFinite(fromHash)&&fromHash>0?fromHash-1:0);
+</script>
+</body>
+</html>
